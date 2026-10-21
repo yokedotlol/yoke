@@ -441,6 +441,19 @@ export const fingerprints: Fingerprint[] = [
     },
   },
   {
+    name: "GoDaddy Airo",
+    category: "Hosting",
+    patterns: {
+      // Verified 2026-10-21: live Airo App Builder site at
+      // ni69faxn1l.c24.airoapp.ai serves ss-product-id: aab-v1 and the
+      // fs-unmask-airo-app-builder body class. Publish-URL pattern
+      // (<app-id>.<cluster>.airoapp.ai) is vendor-documented by GoDaddy
+      // for both Airo App Builder and Node.js Hosting (Sep 29, 2026).
+      headers: { "ss-product-id": /aab/i },
+      htmlPatterns: [/fs-unmask-airo-app-builder/i],
+    },
+  },
+  {
     name: "WordPress VIP",
     category: "Hosting",
     patterns: {

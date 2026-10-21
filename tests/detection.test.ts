@@ -376,3 +376,22 @@ describe("EmDash Detection", () => {
     expect(result.find((r) => r.name === "EmDash")).toBeUndefined();
   });
 });
+
+describe("GoDaddy Airo Detection", () => {
+  // Live-verified 2026-10-21 against https://ni69faxn1l.c24.airoapp.ai/
+  it("should detect GoDaddy Airo from ss-product-id header", () => {
+    const result = detectTechStack({ "ss-product-id": "aab-v1" }, "");
+    expect(result.find((r) => r.name === "GoDaddy Airo")).toBeDefined();
+  });
+
+  it("should detect GoDaddy Airo from builder body class", () => {
+    const html = '<body class="fs-unmask-airo-app-builder"><div id="app"></div></body>';
+    const result = detectTechStack({}, html);
+    expect(result.find((r) => r.name === "GoDaddy Airo")).toBeDefined();
+  });
+
+  it("should NOT detect GoDaddy Airo from an unrelated ss-product-id", () => {
+    const result = detectTechStack({ "ss-product-id": "wpx-v2" }, "");
+    expect(result.find((r) => r.name === "GoDaddy Airo")).toBeUndefined();
+  });
+});
