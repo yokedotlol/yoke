@@ -31,10 +31,10 @@
 
 | Metric | Value |
 |--------|-------|
-| Total tests | 438 |
-| Test files | 25 |
+| Total tests | 731 |
+| Test files | 27 |
 | Calibration tests | 33 (in `scoring-calibration.test.ts`) |
-| Total expect() calls | 869 |
+| Total expect() calls | 913 |
 
 ## Infrastructure
 

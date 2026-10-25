@@ -46,7 +46,7 @@ Sites are auto-classified into 7 archetypes (commerce, content, application, cor
 | **WordPress** | Version, theme, 100+ plugins, page builder, hosting |
 | **Breaches** | HIBP lookup with time-decay severity weighting |
 | **Subdomains** | 150+ curated prefixes + CT log discovery via CertSpotter |
-| **Accessibility** | 9 WCAG quick checks (labels, alt text, contrast, headings, landmarks) |
+| **Accessibility** | 9 WCAG quick checks (labels, alt text, headings, landmarks) |
 | **Network** | Global availability, TCP timing, BGP routing, WAF detection (16 providers) |
 | **Company** | Wikidata + Brandfetch + Crunchbase enrichment, stock ticker |
 | **AI Analysis** | Score Waterfall (deterministic) + Cross-Signal Insights (LLM, DeepSeek V3) |
@@ -156,7 +156,7 @@ Self-hosters: badges work out of the box with lazy refresh. See [Self-Hosting do
 │  └───────────┘       │  │  D1  │  │   KV   │  │ │
 │                      │  │stats │  │ cache  │  │ │
 │  ┌───────────┐       │  └──────┘  └────────┘  │ │
-│  │Chrome Ext.│─iframe─┘                        │ │
+│  │Chrome Ext.│─API────┘                        │ │
 │  └───────────┘                                 │ │
 └──────────────────────────┼─────────────────────┘
                            │

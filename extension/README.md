@@ -49,7 +49,7 @@ extension/
 ├── background.js      # Service worker; tab navigation and badge state
 ├── sidepanel.html     # Native side panel shell
 ├── sidepanel.js       # Domain extraction, API calls, caching, and rendering
-└── icons/             # Extension icons (16, 32, 48, 128px)
+└── icons/             # Extension icons (16, 24, 32, 48, 128px)
 ```
 
 ## License

@@ -38,7 +38,9 @@ async function ensureTable(db: D1Database): Promise<void> {
 function sanitizeMessage(message: string): string {
   return message
     .slice(0, 200)
-    .replace(/(?<![A-Za-z0-9-])([A-Za-z0-9-]+\.)+[A-Za-z]{2,63}(?![A-Za-z0-9-])/g, "[domain]");
+    .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, "[ip]")
+    .replace(/(?<![A-Za-z0-9-])([A-Za-z0-9-]+\.)+[A-Za-z]{2,63}(?![A-Za-z0-9-])/g, "[domain]")
+    .replace(/\b[0-9a-fA-F:]{2,}:[0-9a-fA-F:.]{2,}\b/g, "[ip]");
 }
 
 export async function logApiError(db: D1Database | undefined, err: ApiError): Promise<void> {

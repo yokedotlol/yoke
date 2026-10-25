@@ -305,7 +305,7 @@ cd /opt/yoke
 cd client && bun install && bun run build.ts && cd ..
 cd worker && bun install && bun run build && cd ..
 cd fly-proxy && go build -o yoke-probe . && cd ..
-bash generate-assets-shim.sh
+# NOTE: there is no assets-shim generator in the repo yet — see the Step 4 note.
 ```
 
 ### Step 3: Generate Secrets
@@ -370,6 +370,8 @@ const yokeWorker :Workerd.Worker = (
 
 const assetsWorker :Workerd.Worker = (
   modules = [
+    # No assets-shim.js ships in the repo yet: point this module at a small
+    # worker of your own that serves the built client/ output as static files.
     (name = "assets", esModule = embed "assets-shim.js"),
   ],
   compatibilityDate = "2024-12-01",
@@ -822,7 +824,7 @@ bash scripts/seed-domains.sh https://yourdomain.com
 ADMIN_KEY=your-key bash scripts/seed-domains.sh https://yourdomain.com
 ```
 
-Default concurrency is 5. Adjust with `CONCURRENCY` env var.
+Default concurrency is 3. Adjust with `CONCURRENCY` env var.
 
 ---
 

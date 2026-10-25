@@ -18,7 +18,7 @@ go install github.com/yokedotlol/yoke/cli@latest
 
 # Binary download
 # See https://github.com/yokedotlol/yoke/releases for prebuilt binaries
-# (linux/darwin, amd64/arm64)
+# (linux/darwin/windows, amd64/arm64)
 ```
 
 ## Usage
@@ -84,12 +84,12 @@ yoke compare github.com gitlab.com
 ### AI Analysis
 
 ```bash
-# AI-powered analysis (optional BYO key, or shared key / 10hr free)
+# AI-powered analysis (BYO OpenRouter key in the CLI; shared-key 10/hr free is web/API only)
 yoke ai stripe.com
 yoke ai stripe.com --model openai/gpt-4o
 ```
 
-Without a key you still get shared-key AI analysis (10/hr free, same as the web UI). With your own key you get unlimited access, model selection, and prompt editing. `yoke ai` stores your OpenRouter key locally in `~/.yoke.toml`, sends it to Yoke only for that AI request, and Yoke passes it through to OpenRouter without logging or storing it. Point `YOKE_BASE_URL` or `yoke config --set-base-url` at a self-hosted instance if you need full control.
+The CLI requires your own OpenRouter key — the shared-key free tier (10/hr) applies to the web UI and the `/api/ai-analysis` endpoint, not the CLI. With your own key you get unlimited access, model selection, and prompt editing. `yoke ai` stores your OpenRouter key locally in `~/.yoke.toml`, sends it to Yoke only for that AI request, and Yoke passes it through to OpenRouter without logging or storing it. Point `YOKE_BASE_URL` or `yoke config --set-base-url` at a self-hosted instance if you need full control.
 
 ### CI/CD Gate
 

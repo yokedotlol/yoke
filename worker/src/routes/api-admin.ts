@@ -705,6 +705,8 @@ export async function handle(rc: RouteContext): Promise<Response | null> {
         note: "Rate limits are per-IP, per-endpoint. Cached responses (analysis results served from cache) do not count against rate limits — only requests that trigger fresh computation are counted. Self-hosted instances enforce the same per-IP limits when rate-limit storage is configured. A global daily analysis budget also applies and can return 429 (BUDGET_EXCEEDED) when reached.",
         headers: ["X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset", "Retry-After"],
       },
+      privacy:
+        "No accounts, no signups, no tracking cookies. Scan results are cached keyed by domain for up to 24 hours. Usage is recorded only as aggregate counters (per-endpoint and per-day totals, retained 90 days); rate limiting keys on a hashed IP, never the raw address. Full policy: /privacy",
       examples: {
         curl_simple: `curl -s https://${host}/stripe.com`,
         curl_pretty: `curl -s 'https://${host}/stripe.com?pretty' | less`,
