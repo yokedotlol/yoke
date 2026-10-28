@@ -271,6 +271,11 @@ export async function checkWellKnownEndpoints(domain: string): Promise<WellKnown
       path: "/.well-known/mcp-registry-auth",
       name: "MCP Registry Auth (IANA #68, official MCP registry filing, open)",
     },
+    // ── 2026-10 addition: UCP profile — IANA provisional registration 2026-10-26
+    // (change controller Ilya Grigorik); live deployment verified 2026-10-24/26
+    // across 34/34 tested Shopify stores (profile version 2026-08-25). Generic
+    // presence probe only; no commerce-schema parsing.
+    { path: "/.well-known/ucp", name: "UCP Profile (Universal Commerce Protocol, IANA provisional 2026-10-26)" },
   ];
 
   const ua =

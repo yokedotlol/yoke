@@ -7,6 +7,8 @@ All notable changes to Yoke are documented here.
 ## [Unreleased]
 
 ### Added
+- **UCP profile probe** — `/.well-known/ucp` (Universal Commerce Protocol) added to well-known endpoint probes (24 → 25). IANA provisional registration 2026-10-26; live deployment verified across Shopify storefronts (profile version 2026-08-25). Presence-only, no commerce-schema parsing.
+- **Tencent EdgeOne Makers hosting fingerprint** — detects Tencent's EdgeOne Makers/Pages hosting via the `Server: edgeone makers` header (live-verified on Tencent's own trafficanalysis.edgeone.app, 2026-10-28). The EdgeOne CDN `Server: TencentEdgeOne` surface is intentionally not matched.
 - **Well-known probe expansion (20 → 24)** — `/.well-known/mcp/catalog.json` (SEP-2127 canonical catalog path), `/ard.json` + `/.well-known/ard.json` (ARD alternate spelling, 157 publishers per neuronto census), `/.well-known/x402` (bare x402 payment manifest; `/.well-known/x402` outnumbers `/.well-known/x402.json` 902-to-80).
 - **_x402 TXT probe** — IANA underscored registry entry (registered 2026-08-11; now draft-jeftovic-x402-dns-discovery-00).
 - **RateLimit header awareness** — `RateLimit` + `RateLimit-Policy` (draft-ietf-httpapi-ratelimit-headers-11, RFC 9651 structured fields) added to the security-header audit as zero-weight situational checks.

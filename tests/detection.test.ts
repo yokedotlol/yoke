@@ -395,3 +395,21 @@ describe("GoDaddy Airo Detection", () => {
     expect(result.find((r) => r.name === "GoDaddy Airo")).toBeUndefined();
   });
 });
+
+describe("Tencent EdgeOne Makers Detection", () => {
+  // Live-verified 2026-10-28 against https://trafficanalysis.edgeone.app/
+  it("should detect Tencent EdgeOne Makers from server header", () => {
+    const result = detectTechStack({ server: "edgeone makers" }, "");
+    expect(result.find((r) => r.name === "Tencent EdgeOne Makers")).toBeDefined();
+  });
+
+  it("should NOT detect Tencent EdgeOne Makers from the EdgeOne CDN server header", () => {
+    const result = detectTechStack({ server: "TencentEdgeOne" }, "");
+    expect(result.find((r) => r.name === "Tencent EdgeOne Makers")).toBeUndefined();
+  });
+
+  it("should NOT detect Tencent EdgeOne Makers from an unrelated server header", () => {
+    const result = detectTechStack({ server: "cloudflare" }, "");
+    expect(result.find((r) => r.name === "Tencent EdgeOne Makers")).toBeUndefined();
+  });
+});

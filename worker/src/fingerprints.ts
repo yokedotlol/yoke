@@ -454,6 +454,19 @@ export const fingerprints: Fingerprint[] = [
     },
   },
   {
+    name: "Tencent EdgeOne Makers",
+    category: "Hosting",
+    patterns: {
+      // Verified 2026-10-28: live fetch of Tencent's own
+      // trafficanalysis.edgeone.app returns `Server: edgeone makers`
+      // (plus EO-Cache-Status / EO-LOG-UUID). Corroborated by a Netcraft
+      // site report for the same host and a PhishDestroy capture of an
+      // *.edgeone.dev host. Distinct from the EdgeOne CDN surface, which
+      // sends `Server: TencentEdgeOne` — intentionally not matched here.
+      headers: { server: /edgeone makers/i },
+    },
+  },
+  {
     name: "WordPress VIP",
     category: "Hosting",
     patterns: {
