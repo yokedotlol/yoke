@@ -48,13 +48,22 @@ export async function handle(rc: RouteContext): Promise<Response | null> {
   // GET /report/:domain — PDF report download
   const reportDomain = method === "GET" ? matchReportPath(path) : null;
   if (reportDomain) {
+    // Cache hits don't consume rate-limit credit — the PDF is served only
+    // from cache:analysis: (pdf-route.ts never runs a fresh analysis), so
+    // skip the limiter whenever a cached analysis exists.
+    let reportCached = false;
+    if (env.REFERENCE_DATA) {
+      try {
+        reportCached = (await env.REFERENCE_DATA.get(`cache:analysis:${reportDomain}`, "text")) !== null;
+      } catch {}
+    }
     const reportIP = await hashIp(
       request.headers.get("cf-connecting-ip") ||
         request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
         "unknown",
       env,
     );
-    const rl = await checkRateLimitAuto(env.STATS_DB, reportIP, "/report", env);
+    const rl = reportCached ? { blocked: null } : await checkRateLimitAuto(env.STATS_DB, reportIP, "/report", env);
     if (rl.blocked) {
       trackRequest(env, request, { endpoint: "report", domain: reportDomain, status: 429, latencyMs: 0 });
       return rl.blocked;
