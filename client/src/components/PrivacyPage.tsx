@@ -171,7 +171,8 @@ export default function PrivacyPage() {
             Cloudflare Workers
           </a>
           . Cloudflare collects anonymous server-side request metrics (traffic volume, country, status codes) as part of
-          its infrastructure. No cookies, no client-side tracking. See{" "}
+          its infrastructure. Some checks are relayed through Yoke's own probe service hosted on Fly.io, which receives
+          only the target domain, IP, or URL being analyzed. No cookies, no client-side tracking. See{" "}
           <a href="https://www.cloudflare.com/privacypolicy/" style={{ color: "var(--accent)" }}>
             Cloudflare's privacy policy
           </a>{" "}

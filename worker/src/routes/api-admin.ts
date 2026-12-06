@@ -706,7 +706,7 @@ export async function handle(rc: RouteContext): Promise<Response | null> {
         headers: ["X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset", "Retry-After"],
       },
       privacy:
-        "No accounts, no signups, no tracking cookies. Scan results are cached keyed by domain for up to 24 hours. Usage is recorded only as aggregate counters (per-endpoint and per-day totals, retained 90 days); rate limiting keys on a hashed IP, never the raw address. Full policy: /privacy",
+        "No accounts, no signups, no tracking cookies. Scan results are cached keyed by domain for up to 24 hours. Usage is recorded only as aggregate counters (totals by endpoint, hour, client type, country, and status code, retained 90 days; never domains or raw IPs); rate limiting keys on a hashed IP, never the raw address. Full policy: /privacy",
       examples: {
         curl_simple: `curl -s https://${host}/stripe.com`,
         curl_pretty: `curl -s 'https://${host}/stripe.com?pretty' | less`,
