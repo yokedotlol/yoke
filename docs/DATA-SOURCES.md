@@ -28,6 +28,7 @@ Yoke pulls data from a variety of third-party services to build its domain intel
 | **Cloudflare API** | Domain availability checks | [Cloudflare ToS](https://www.cloudflare.com/terms/) — API key required | [cloudflare.com](https://www.cloudflare.com) |
 | **Tranco** | Domain popularity ranking | Research use, [citation requested](https://tranco-list.eu/about) | [tranco-list.eu](https://tranco-list.eu) |
 | **Brandfetch** | Brand logos and visual identity | [Brand Search API](https://docs.brandfetch.com/) — free up to 500K req/mo, no key required | [brandfetch.com](https://brandfetch.com) |
+| **Microlink** | Site preview screenshots — browser-side fallback when PageSpeed has no Lighthouse screenshot; your browser contacts api.microlink.io directly, so Microlink receives the analyzed domain and your IP address | Free public API, no key required | [microlink.io](https://microlink.io) |
 | **Wikidata** | Structured entity data (organization info, founding date, etc.) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) — public domain | [wikidata.org](https://www.wikidata.org) |
 | **Green Web Foundation** | Green/sustainable hosting checks | [ODbL](https://opendatacommons.org/licenses/odbl/) — open data | [thegreenwebfoundation.org](https://www.thegreenwebfoundation.org) |
 | **Website Carbon** | Estimated carbon footprint per page load | Free API | [websitecarbon.com](https://www.websitecarbon.com) |

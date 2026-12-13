@@ -148,7 +148,9 @@ export default function PrivacyPage() {
       <Section title="Third-Party Services">
         <p>
           Analyses may query public APIs including DNS resolvers (Google, Cloudflare), RDAP/WHOIS registries, Shodan
-          InternetDB, PageSpeed Insights, Have I Been Pwned, Brandfetch, and others. Each service has its own privacy
+          InternetDB, PageSpeed Insights, Have I Been Pwned, Brandfetch, Microlink, and others. When PageSpeed has no
+          Lighthouse screenshot, your browser loads the site preview image directly from Microlink
+          (api.microlink.io), which receives the analyzed domain and your IP address. Each service has its own privacy
           policy. A full list of data sources is available at{" "}
           <a
             href="https://github.com/yokedotlol/yoke/blob/main/docs/DATA-SOURCES.md"
